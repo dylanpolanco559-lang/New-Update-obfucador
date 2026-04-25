@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LX COMUNIDAD - Ofuscador + Links</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            font-family: 'Segoe UI', monospace;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: rgba(10, 14, 27, 0.9);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            flex-wrap: wrap;
+        }
+
+        .lx-badge {
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #0a0e27;
+        }
+
+        .lx-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fff, #4ecdc4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .badge {
+            background: rgba(78, 205, 196, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            color: #4ecdc4;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: rgba(10, 14, 23, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(78, 205, 196, 0.3);
+        }
+
+        .panel-title {
+            color: #4ecdc4;
+            font-weight: bold;
+        }
+
+        .char-count {
+            color: #8b93b0;
+        }
+
+        textarea {
+            width: 100%;
+            height: 350px;
+            background: #070b14;
+            border: 1px solid #2a2f45;
+            border-radius: 12px;
+            padding: 15px;
+            color: #e0e5ff;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #4ecdc4;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(135deg, #2a2f45, #1a1f35);
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            color: #e0e5ff;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            border-color: #4ecdc4;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4ecdc4, #45b7d1);
+            color: #0a0e27;
+            border: none;
+        }
+
+        .link-box {
+            background: #070b14;
+            border: 2px solid #4ecdc4;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            word-break: break-all;
+        }
+
+        .link-box a {
+            color: #4ecdc4;
+        }
+
+        input {
+            width: 100%;
+            background: #070b14;
+            border: 1px solid #4ecdc4;
+            border-radius: 10px;
+            padding: 12px;
+            color: #e0e5ff;
+            font-family: monospace;
+            margin-top: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c7293;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4ecdc4;
+            color: #0a0e27;
+            padding: 12px 24px;
+            border-radius: 10px;
+            animation: fadeOut 2s ease forwards;
+            z-index: 1000;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-area">
+                <span class="lx-badge">LX</span>
+                <span class="lx-title">COMUNIDAD</span>
+            </div>
+            <div class="badge">🔒 Ofuscador + Links RAW</div>
+        </div>
+
+        <div class="main-grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">📝 Código original</div>
+                    <div class="char-count" id="inputCount">0 caracteres</div>
+                </div>
+                <textarea id="inputCode" placeholder="-- Pega tu script de Roblox aquí
+local player = game.Players.LocalPlayer
+print('Hola ' .. player.Name)"></textarea>
+                <div class="button-group">
+                    <button onclick="clearInput()">🗑️ Limpiar</button>
+                    <button onclick="loadExample()">📋 Ejemplo</button>
+                    <button class="btn-primary" onclick="obfuscate()">✨ Ofuscar</button>
+                </div>
+                <div id="obfuscatedArea" style="display:none; margin-top:15px;">
+                    <textarea id="outputCode" readonly style="height:200px;"></textarea>
+                    <button onclick="copyOutput()">📋 Copiar ofuscado</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">🔗 Generar Link (RAW)</div>
+                    <div class="char-count"></div>
+                </div>
+                <textarea id="linkCode" placeholder="Pega aquí el código OFUSCADO para generar el link..."></textarea>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="generarLink()">🔗 Generar Link RAW</button>
+                </div>
+                <div id="linkResult" style="display:none; margin-top:15px;"></div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div class="panel-title">🎮 Comando para executor</div>
+            </div>
+            <input type="text" id="executorCommand" readonly placeholder="Primero genera un link..." style="background:#0a0e27; color:#4ecdc4; font-size:14px;">
+            <div class="button-group">
+                <button onclick="copiarComando()">📋 Copiar comando</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>LX COMUNIDAD © 2024 - Ofuscar variables + Links RAW + Comando loadstring listo</p>
+        </div>
+    </div>
+
+    <script>
+        const inputCode = document.getElementById('inputCode');
+        const outputCode = document.getElementById('outputCode');
+        const inputCount = document.getElementById('inputCount');
+        const linkCode = document.getElementById('linkCode');
+        
+        let scriptsGuardados = JSON.parse(localStorage.getItem('lx_scripts') || '{}');
+
+        function updateInputCount() {
+            inputCount.textContent = inputCode.value.length + ' caracteres';
+        }
+
+        inputCode.addEventListener('input', updateInputCount);
+        inputCode.addEventListener('paste', function() { setTimeout(updateInputCount, 10); });
+
+        // ========== OFUSCADOR (solo variables, sin loadstring) ==========
+        function obfuscate() {
+            let code = inputCode.value;
+            
+            if (code.trim() === '') {
+                showToast('❌ Escribe o pega código primero');
+                return;
+            }
+
+            try {
+                let result = code;
+                let varMap = new Map();
+                let counter = 0;
+                
+                let reserved = new Set(['local', 'function', 'end', 'if', 'then', 'else', 'elseif', 'for', 'while', 'do', 'true', 'false', 'nil', 'return', 'break', 'and', 'or', 'not', 'in', 'repeat', 'until', 'game', 'workspace', 'Players', 'Instance', 'Color3', 'UDim2', 'Vector3', 'CFrame', 'Enum', 'task', 'wait', 'print', 'getfenv', 'setfenv', 'pcall', 'xpcall', 'tostring', 'tonumber', 'type', 'pairs', 'ipairs', 'table', 'string', 'math', 'os']);
+                
+                let regex = /\blocal\s+([a-zA-Z_][a-zA-Z0-9_]*)\b/g;
+                let match;
+                
+                while ((match = regex.exec(code)) !== null) {
+                    let varName = match[1];
+                    if (!reserved.has(varName) && !varMap.has(varName)) {
+                        varMap.set(varName, '_' + counter.toString(16).toUpperCase());
+                        counter++;
+                    }
+                }
+                
+                varMap.forEach((newName, oldName) => {
+                    let re = new RegExp('\\b' + oldName + '\\b', 'g');
+                    result = result.replace(re, newName);
+                });
+                
+                outputCode.value = result;
+                linkCode.value = result;
+                document.getElementById('obfuscatedArea').style.display = 'block';
+                showToast('✅ Ofuscado correctamente. Ahora genera el link.');
+                
+            } catch(e) {
+                showToast('❌ Error: ' + e.message);
+            }
+        }
+
+        function copyOutput() {
+            outputCode.select();
+            document.execCommand('copy');
+            showToast('📋 Código ofuscado copiado');
+        }
+
+        // ========== GENERADOR DE LINKS RAW ==========
+        function generarLink() {
+            let code = linkCode.value;
+            
+            if (code.trim() === '') {
+                showToast('❌ Pega el código ofuscado primero');
+                return;
+            }
+            
+            let id = Math.random().toString(36).substring(2, 12) + Date.now().toString(36);
+            scriptsGuardados[id] = code;
+            localStorage.setItem('lx_scripts', JSON.stringify(scriptsGuardados));
+            
+            let rawLink = window.location.origin + window.location.pathname + '?raw=' + id;
+            
+            document.getElementById('linkResult').innerHTML = `
+                <div class="link-box">
+                    <p><strong>🔗 Link RAW (copia esto):</strong></p>
+                    <a href="${rawLink}" target="_blank">${rawLink}</a>
+                    <button onclick="navigator.clipboard.writeText('${rawLink}')" style="margin-top:10px;">📋 Copiar Link</button>
+                </div>
+            `;
+            document.getElementById('linkResult').style.display = 'block';
+            
+            let comando = `loadstring(game:HttpGet("${rawLink}"))()`;
+            document.getElementById('executorCommand').value = comando;
+            showToast('✅ Link generado. Ya puedes usar el comando.');
+        }
+        
+        function copiarComando() {
+            let cmd = document.getElementById('executorCommand').value;
+            if (!cmd) {
+                showToast('❌ Primero genera un link');
+                return;
+            }
+            navigator.clipboard.writeText(cmd);
+            showToast('📋 Comando copiado');
+        }
+
+        // ========== MOSTRAR SCRIPT RAW (cuando alguien abre el link) ==========
+        let urlParams = new URLSearchParams(window.location.search);
+        let rawId = urlParams.get('raw');
+        
+        if (rawId && scriptsGuardados[rawId]) {
+            // Modo RAW: mostrar SOLO el código sin HTML
+            document.body.innerHTML = `<pre style="color:#e0e5ff; background:#0a0e27; padding:20px; margin:0; white-space:pre-wrap; font-family:monospace;">${escapeHtml(scriptsGuardados[rawId])}</pre>`;
+        }
+        
+        function escapeHtml(text) {
+            return text.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // ========== UTILIDADES ==========
+        function clearInput() {
+            inputCode.value = '';
+            updateInputCount();
+            showToast('🗑️ Limpiado');
+        }
+
+        function loadExample() {
+            inputCode.value = `-- Script de ejemplo para Roblox
+local player = game.Players.LocalPlayer
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 300, 0, 200)
+frame.Position = UDim2.new(0.5, -150, 0.5, -100)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+frame.Parent = screenGui
+
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0, 100, 0, 40)
+button.Position = UDim2.new(0.5, -50, 0.8, 0)
+button.Text = "Ejecutar"
+button.Parent = frame
+
+button.MouseButton1Click:Connect(function()
+    print("Script ejecutado desde LX COMUNIDAD")
+    game:GetService("TeleportService"):Teleport(game.PlaceId, player)
+end)`;
+            updateInputCount();
+            showToast('📝 Ejemplo cargado');
+        }
+
+        function showToast(msg) {
+            let toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+
+        updateInputCount();
+    </script>
+</body>
+  </html>
